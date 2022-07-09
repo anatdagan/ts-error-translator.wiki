@@ -8,6 +8,7 @@ The purpose of this plugin is to allow intellj users to get clear and simple exp
 In intelliJ, typescript errors are shown in the problems tab (see screenshot) 
 ![image](https://user-images.githubusercontent.com/1194087/178105138-7ba269e3-4774-4bd2-a135-ac564e5b6774.png)
 When you right click on an error, there is a menu. 
+
 ![image](https://user-images.githubusercontent.com/1194087/178105322-381df266-5f5f-4ea3-bc3c-b36da0018653.png)
 We would like to add a tooltip 'Explain TypeScript Error' if we have a translation for this error.
 
@@ -24,9 +25,14 @@ Then, inside plugin.xml , add to <actions> :
          <add-to-group group-id="ProblemsView.ToolWindow.TreePopup" anchor="last"/>
     </action>
 
-We also need to override the action of the toolbar:
-    public class Toolbar extends AnAction implements CustomComponentAction {
-    @Override
+We also need to override the action of the toolbar.
+
+We need to define a toolbar class:    
+    public class Toolbar extends AnAction implements CustomComponentAction
+
+And inside we need to override the actionPerformed method:
+
+        @Override
         public void actionPerformed(AnActionEvent e) {
             String errMsg = e.getData(DataKey.create("selectedItem")).toString();
             String errDesc = getTsErrTranslation(extractIdFromErrMsg(errMsg));
@@ -36,4 +42,4 @@ We also need to override the action of the toolbar:
                  new String[]{CommonBundle.getOkButtonText()}, 0, Messages.getQuestionIcon()) == Messages.OK) {
             }
         }
-     }
+     

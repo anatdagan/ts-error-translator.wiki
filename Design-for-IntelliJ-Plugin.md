@@ -6,10 +6,13 @@ The purpose of this plugin is to allow intellj users to get clear and simple exp
 
 ## UI
 In intelliJ, typescript errors are shown in the problems tab (see screenshot) 
+
 ![image](https://user-images.githubusercontent.com/1194087/178105138-7ba269e3-4774-4bd2-a135-ac564e5b6774.png)
+
 When you right click on an error, there is a menu. 
 
 ![image](https://user-images.githubusercontent.com/1194087/178105322-381df266-5f5f-4ea3-bc3c-b36da0018653.png)
+
 We would like to add a tooltip 'Explain TypeScript Error' if we have a translation for this error.
 
 ## Implementation
@@ -28,7 +31,7 @@ Then, inside plugin.xml , add to <actions> :
 We also need to override the action of the toolbar.
 
 We need to define a toolbar class:    
-    public class Toolbar extends AnAction implements CustomComponentAction
+        public class Toolbar extends AnAction implements CustomComponentAction
 
 And inside we need to override the actionPerformed method:
 
